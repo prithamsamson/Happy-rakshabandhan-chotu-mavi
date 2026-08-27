@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Choti Manvi 🌸</title>
+    <style>
+        :root {
+            --bg-main: #fcf0f5;
+            --bg-pattern: #f3d5e3;
+            --purple-primary: #7b61ff;
+            --purple-dark: #5a40e0;
+            --pink-accent: #ff4d8d;
+            --gold-accent: #d4af37;
+            --text-dark: #333333;
+            --text-muted: #666666;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, sans-serif; }
+        
+        body {
+            background-color: var(--bg-main);
+            background-image: radial-gradient(var(--bg-pattern) 1.5px, transparent 1.5px);
+            background-size: 28px 28px;
+            min-height: 100vh; display: flex; flex-direction: column;
+            justify-content: center; align-items: center; overflow: hidden;
+        }
+
+        /* NETFLIX INTRO OVERLAY */
+        #netflix-screen {
+            position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
+            background: #0d0d15; z-index: 9999; display: flex;
+            flex-direction: column; justify-content: center; align-items: center;
+            transition: opacity 0.8s ease;
+        }
+
+        .shaking-heart {
+            font-size: 85px; cursor: pointer; user-select: none;
+            animation: heartShake 1.2s infinite ease-in-out;
+            filter: drop-shadow(0 0 25px rgba(255, 77, 141, 0.6));
+        }
+
+        @keyframes heartShake {
+            0% { transform: scale(1) rotate(0deg); }
+            20% { transform: scale(1.15) rotate(-6deg); }
+            40% { transform: scale(1.15) rotate(6deg); }
+            60% { transform: scale(1.15) rotate(-6deg); }
+            80% { transform: scale(1.15) rotate(6deg); }
+            100% { transform: scale(1) rotate(0deg); }
+        }
+
+        .netflix-title {
+            color: var(--pink-accent); font-size: 28px; font-weight: 900;
+            text-align: center; opacity: 0; display: none;
+            text-shadow: 0 0 25px rgba(255, 77, 141, 0.9);
+            width: 90%;
+        }
+
+        .netflix-zoom {
+            display: block !important;
+            animation: netflixZoom 2.4s forwards ease-in-out;
+        }
+
+        @keyframes netflixZoom {
+            0% { transform: scale(0.2); opacity: 0; filter: blur(5px); }
+            25% { transform: scale(1); opacity: 1; filter: blur(0px); }
+            65% { transform: scale(1.15); opacity: 1; filter: blur(0px); }
+            100% { transform: scale(3.5); opacity: 0; filter: blur(12px); }
+        }
+
+        /* MAIN CARDS UI */
+        .top-header { position: fixed; top: 15px; display: flex; flex-direction: column; align-items: center; width: 85%; max-width: 400px; z-index: 20; }
+        .counter-badge { background: white; padding: 6px 18px; border-radius: 20px; font-size: 13px; font-weight: 700; color: var(--purple-primary); box-shadow: 0 4px 12px rgba(123, 97, 255, 0.15); margin-bottom: 8px; }
+        .progress-bar { width: 100%; height: 6px; background: rgba(0, 0, 0, 0.06); border-radius: 10px; overflow: hidden; }
+        .progress-fill { height: 100%; width: 5.55%; background: linear-gradient(90deg, var(--purple-primary), var(--pink-accent)); transition: width 0.3s; }
+
+        .card-wrapper { width: 90%; max-width: 390px; height: 530px; position: relative; z-index: 10; }
+        .card { background: white; width: 100%; height: 100%; padding: 30px 22px; border-radius: 28px; text-align: center; box-shadow: 0 15px 35px rgba(123, 97, 255, 0.12); display: flex; flex-direction: column; justify-content: space-between; align-items: center; }
+        .icon-header { font-size: 46px; margin-bottom: 6px; animation: bounce 2s infinite ease-in-out; }
+        @keyframes bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+        h2 { color: var(--purple-primary); font-size: 21px; font-weight: 700; margin-bottom: 8px; }
+        .content-body { flex-grow: 1; display: flex; flex-direction: column; justify-content: center; align-items: center; width: 100%; overflow-y: auto; }
+        p { color: var(--text-muted); font-size: 14.5px; line-height: 1.55; }
+        .highlight-box { background: #f8f5ff; border-left: 3px solid var(--pink-accent); padding: 10px 14px; border-radius: 8px; font-style: italic; margin-top: 10px; font-size: 13px; color: #444; }
+
+        .button-group { display: flex; gap: 10px; width: 100%; margin-top: 12px; }
+        .btn { flex: 1; background: linear-gradient(135deg, var(--purple-primary), var(--purple-dark)); color: white; border: none; padding: 12px 18px; border-radius: 25px; font-weight: 700; font-size: 14px; cursor: pointer; box-shadow: 0 6px 18px rgba(123, 97, 255, 0.25); }
+        .btn-secondary { background: #eee; color: #666; box-shadow: none; flex: 0.35; }
+
+        .game-area { width: 100%; height: 270px; background: #faf5ff; border: 2px dashed var(--purple-primary); border-radius: 20px; position: relative; overflow: hidden; margin: 10px 0; cursor: crosshair; }
+        .target-item { position: absolute; font-size: 36px; user-select: none; cursor: pointer; animation: popIn 0.2s ease-out; }
+        @keyframes popIn { from { transform: scale(0); } to { transform: scale(1); } }
+        .score-board { font-size: 16px; font-weight: 800; color: var(--pink-accent); margin-bottom: 5px; }
+
+        .certificate-card { background: #fffdf7; border: 4px double var(--gold-accent); border-radius: 20px; padding: 18px 12px; box-shadow: inset 0 0 15px rgba(212, 175, 55, 0.15); width: 100%; }
+        .cert-header { color: var(--gold-accent); font-size: 15px; font-weight: 900; letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 4px; }
+        .cert-title { color: var(--purple-primary); font-size: 18px; font-weight: 800; margin-bottom: 8px; }
+        .cert-list { list-style: none; text-align: left; margin: 8px 0; padding: 0 5px; }
+        .cert-list li { font-size: 12px; color: #444; padding: 3px 0; border-bottom: 1px dashed #eee; display: flex; align-items: center; gap: 6px; }
+        .cert-badge { font-size: 28px; margin-top: 4px; }
+        
+        .rakhi-wish-box { background: #fff5f8; border: 2px dashed var(--pink-accent); border-radius: 18px; padding: 15px; text-align: left; }
+        .rakhi-wish-box p { font-size: 13.5px; color: #333; margin-bottom: 8px; line-height: 1.5; }
+    </style>
+</head>
+<body>
+    <!-- NETFLIX INTRO SCREEN -->
+    <div id="netflix-screen">
+        <div class="shaking-heart" id="introHeart" onclick="startNetflixIntro()">💖</div>
+        <div class="netflix-title" id="netflixText">hii my Choti Manvi ❤️</div>
+    </div>
+
+    <div class="top-header">
+        <div class="counter-badge" id="badge">Page 1 of 18</div>
+        <div class="progress-bar"><div class="progress-fill" id="progress"></div></div>
+    </div>
+
+    <div class="card-wrapper">
+        <div class="card">
+            <div class="icon-header" id="icon">👶🌸</div>
+            <h2 id="title">For Choti Manvi</h2>
+            <div class="content-body" id="contentArea">
+                <p id="text">Welcome to your personal 18-page surprise! Enjoy 15 message pages, play the target game on page 16, unlock your certificate on page 17, and read a special Rakshabandhan wish on page 18!</p>
+                <div class="highlight-box" id="quote">"Smallest in height, biggest in drama!"</div>
+            </div>
+            <div class="button-group">
+                <button class="btn btn-secondary" id="prevBtn" onclick="changePage(-1)" style="display:none;">⬅</button>
+                <button class="btn" id="nextBtn" onclick="changePage(1)">Start ➔</button>
+            </div>
+        </div>
+    </div>
+
+    <audio id="bgm" loop><source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3" type="audio/mpeg"></audio>
+
+    <script>
+        function startNetflixIntro() {
+            document.getElementById('bgm').play().catch(()=>{});
+            document.getElementById('introHeart').style.display = 'none';
+            const textEl = document.getElementById('netflixText');
+            textEl.classList.add('netflix-zoom');
+            
+            setTimeout(() => {
+                const screen = document.getElementById('netflix-screen');
+                screen.style.opacity = '0';
+                setTimeout(() => screen.style.display = 'none', 800);
+            }, 2300);
+        }
+
+        const pages = [
+            { icon: "👶🌸", title: "For Choti Manvi", text: "Welcome to your personal 18-page surprise! Enjoy 15 message pages, play the target game on page 16, unlock your certificate on page 17, and read a special Rakshabandhan wish on page 18!", quote: "Smallest in height, biggest in drama!" },
+            { icon: "👑✨", title: "Baby of the House", text: "You are the youngest in our family, which means you get extra affection, extra snacks, and absolute special treatment from everyone.", quote: "Forever the pampered baby!" },
+            { icon: "😈🍭", title: "Mischief Expert", text: "You have a master's degree in causing total chaos, breaking tiny things, and then blaming someone else before anyone notices!", quote: "Troublemaker level 100!" },
+            { icon: "🥺🎀", title: "Master of Innocent Face", text: "Whenever you do something wrong, you put on that super innocent puppy-face. And somehow, no one can stay mad at you!", quote: "Unbeatable cuteness defense!" },
+            { icon: "😡💥", title: "Cutest Angry Bird", text: "You get irritated so fast! One small joke and your face goes full red angry bird mode, which makes you look ten times cuter.", quote: "Angry, dramatic, but irresistible!" },
+            { icon: "🤗🍼", title: "Caretaker in Training", text: "Even though you are the smallest, you love acting like a big responsible person whenever anyone in the house gets sick or tired.", quote: "Little heart with big care!" },
+            { icon: "🧸💛", title: "The Sweetest Hugs", text: "Whenever anyone has a stressful day, your random hugs and silly laughter make the whole house feel happy again.", quote: "Pure comfort in small packages!" },
+            { icon: "🍫🍭", title: "Chocolates Inspector", text: "You can spot hidden sweets and chocolates from miles away. Sharing food with you is a battle, but giving you the bigger piece is worth it.", quote: "Official candy finder!" },
+            { icon: "🎨💫", title: "Full of Imagination", text: "Your mind is always filled with funny stories, wild ideas, and bright dreams. Never lose that magical spark in your eyes.", quote: "Brightest star in the room!" },
+            { icon: "🥊🤼", title: "Partner in Silly Fights", text: "We fight over remote controls, phone chargers, and silly comments, but I wouldn't trade our crazy fights for anything else.", quote: "Best rival and best friend!" },
+            { icon: "🛡️🌟", title: "Always Protected", text: "No matter how big you grow or where life takes you, remember that I will always stand like a shield in front of you.", quote: "Protected forever & always!" },
+            { icon: "🌻✨", title: "Spreading Sunshine", text: "Your smile is so genuine and bright that it lights up every single corner of our home. You keep our family full of life.", quote: "Our personal sunbeam!" },
+            { icon: "📜💖", title: "My Sacred Promise", text: "On this beautiful day, I promise to protect your happiness, fulfill your small wishes, and support every dream you chase.", quote: "A promise carved in heart!" },
+            { icon: "🎁🎈", title: "Blessings & Wishes", text: "May your future be packed with unlimited success, endless chocolates, great health, and eternal laughter. You deserve the best!", quote: "May all your dreams come true!" },
+            { icon: "🎯🏆", title: "Game Challenge Time!", text: "You read all 15 pages! Click Next to play the 10-Point Shooting Game on Page 16 and unlock your final Award Certificate!", quote: "Shoot 10 targets to win!" }
+        ];
+
+        let curr = 0, gameScore = 0;
+
+        function updateUI() {
+            document.getElementById('badge').innerText = `Page ${curr + 1} of 18`;
+            document.getElementById('progress').style.width = (((curr + 1) / 18) * 100) + '%';
+            document.getElementById('prevBtn').style.display = curr === 0 ? 'none' : 'block';
+            const content = document.getElementById('contentArea');
+
+            if (curr < 15) {
+                content.innerHTML = `<p>${pages[curr].text}</p><div class="highlight-box">${pages[curr].quote}</div>`;
+                document.getElementById('icon').innerText = pages[curr].icon;
+                document.getElementById('title').innerText = pages[curr].title;
+                document.getElementById('nextBtn').innerText = 'Next ➔';
+                document.getElementById('nextBtn').style.display = 'block';
+            } else if (curr === 15) {
+                document.getElementById('icon').innerText = "🎯🏹";
+                document.getElementById('title').innerText = "Shoot 10 Targets!";
+                content.innerHTML = `<div class="score-board">Score: <span id="scoreVal">${gameScore}</span> / 10</div><div class="game-area" id="gameBox"></div>`;
+                document.getElementById('nextBtn').style.display = gameScore >= 10 ? 'block' : 'none';
+                document.getElementById('nextBtn').innerText = 'Claim Certificate 🏆';
+                initGame();
+            } else if (curr === 16) {
+                document.getElementById('icon').innerText = "👑📜";
+                document.getElementById('title').innerText = "Award Certificate";
+                content.innerHTML = `
+                    <div class="certificate-card">
+                        <div class="cert-header">Official Award Certificate</div>
+                        <div class="cert-title">Presented to Choti Manvi</div>
+                        <ul class="cert-list">
+                            <li>✨ <b>Best Sister:</b> #1 Pampered star in the house</li>
+                            <li>🤗 <b>Caretaker:</b> Caring heart in a tiny package</li>
+                            <li>💖 <b>Lovely:</b> Sweetest smile & maximum warmth</li>
+                            <li>😡 <b>Angry Bird:</b> 1-second temper, cutest face</li>
+                            <li>🤝 <b>Best Friend:</b> Secret partner in all chaos</li>
+                            <li>🌸 <b>Favourite Non-Blood Sister:</b> Special bond forever</li>
+                        </ul>
+                        <div class="cert-badge">🏆🏅✨</div>
+                    </div>`;
+                document.getElementById('nextBtn').innerText = 'Rakshabandhan Wish 🧵➔';
+                document.getElementById('nextBtn').style.display = 'block';
+            } else if (curr === 17) {
+                document.getElementById('icon').innerText = "🧵✨";
+                document.getElementById('title').innerText = "Happy Rakshabandhan!";
+                content.innerHTML = `
+                    <div class="rakhi-wish-box">
+                        <p>🧵 <b>Happy Rakshabandhan to my sweetest Choti Manvi! ❤️</b></p>
+                        <p>✨ On this holy occasion, I tie this thread of infinite protection and boundless love around your wrist.</p>
+                        <p>🌸 Thank you for bringing so much innocent laughter, cute drama, and endless cheer into our home.</p>
+                        <p>🛡️ I promise to always guard your cute smile, support your big dreams, and stand by you in every fight.</p>
+                        <p>🎁 May your life always be blessed with good health, great success, and endless chocolates!</p>
+                    </div>`;
+                document.getElementById('nextBtn').innerText = 'Replay ✨';
+                document.getElementById('nextBtn').style.display = 'block';
+            }
+        }
+
+        function changePage(dir) {
+            if (curr === 17 && dir === 1) { curr = 0; gameScore = 0; }
+            else { curr = Math.max(0, Math.min(17, curr + dir)); }
+            updateUI();
+        }
+
+        function initGame() { spawnTarget(); }
+
+        function spawnTarget() {
+            const box = document.getElementById('gameBox');
+            if (!box || curr !== 15) return;
+            box.innerHTML = '';
+            if (gameScore >= 10) {
+                box.innerHTML = '<div style="margin-top:90px; font-weight:800; color:var(--purple-primary); font-size:18px;">🎉 YOU WON! <br>Click Below to Claim Award!</div>';
+                document.getElementById('nextBtn').style.display = 'block';
+                return;
+            }
+            const targets = ['💖', '🎈', '⭐', '🌸', '🍬', '🎯'];
+            const target = document.createElement('div');
+            target.className = 'target-item';
+            target.innerText = targets[Math.floor(Math.random() * targets.length)];
+            target.style.left = Math.floor(Math.random() * 260) + 'px';
+            target.style.top = Math.floor(Math.random() * 200) + 'px';
+            target.onclick = function(e) {
+                e.stopPropagation();
+                gameScore++;
+                document.getElementById('scoreVal').innerText = gameScore;
+                spawnTarget();
+            };
+            box.appendChild(target);
+        }
+    </script>
+</body>
+</html>
